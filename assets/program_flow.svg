@@ -1,0 +1,103 @@
+<svg width="1200" height="1600" viewBox="0 0 1200 1600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Program flow for FIFA player dashboard</title>
+  <desc id="desc">Flowchart showing data loading, feature engineering, clustering, and dashboard rendering.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1724"/>
+      <stop offset="100%" stop-color="#122338"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3448"/>
+      <stop offset="100%" stop-color="#19304a"/>
+    </linearGradient>
+    <linearGradient id="highlight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#27d3b5"/>
+      <stop offset="100%" stop-color="#5de2c9"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#89a8c4"/>
+    </marker>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill: #f3f7fb; }
+      .subtitle { font: 400 18px Arial, sans-serif; fill: #bcd0e0; }
+      .box-title { font: 700 22px Arial, sans-serif; fill: #f7fbff; }
+      .box-text { font: 400 17px Arial, sans-serif; fill: #d5e3ef; }
+      .small-text { font: 400 16px Arial, sans-serif; fill: #c1d3e4; }
+      .chip-text { font: 700 16px Arial, sans-serif; fill: #08212a; }
+      .line { stroke: #89a8c4; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .loop { stroke: #f6b13c; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1600" fill="url(#bg)"/>
+
+  <text x="600" y="62" text-anchor="middle" class="title">FIFA Player Dashboard Program Flow</text>
+  <text x="600" y="94" text-anchor="middle" class="subtitle">From raw Transfermarkt CSV files to interactive Streamlit insights</text>
+
+  <rect x="470" y="130" rx="26" ry="26" width="260" height="84" fill="url(#highlight)"/>
+  <text x="600" y="182" text-anchor="middle" class="chip-text">Start / streamlit run app.py</text>
+
+  <rect x="315" y="260" rx="22" ry="22" width="570" height="110" fill="url(#box)" stroke="#2dd6bd" stroke-width="3"/>
+  <text x="600" y="305" text-anchor="middle" class="box-title">1. Initialize Streamlit UI</text>
+  <text x="600" y="337" text-anchor="middle" class="box-text">Page config, theme, hero banner, sidebar controls, and tabs</text>
+
+  <rect x="345" y="420" rx="22" ry="22" width="510" height="110" fill="url(#box)" stroke="#6fb8ff" stroke-width="2"/>
+  <text x="600" y="465" text-anchor="middle" class="box-title">2. load_features()</text>
+  <text x="600" y="497" text-anchor="middle" class="box-text">Cached wrapper that avoids repeating expensive preprocessing</text>
+
+  <rect x="320" y="580" rx="22" ry="22" width="560" height="110" fill="url(#box)" stroke="#6fb8ff" stroke-width="2"/>
+  <text x="600" y="625" text-anchor="middle" class="box-title">3. build_player_features()</text>
+  <text x="600" y="657" text-anchor="middle" class="box-text">Main transformation pipeline for player-level analytics</text>
+
+  <rect x="110" y="760" rx="22" ry="22" width="300" height="150" fill="url(#box)" stroke="#f6b13c" stroke-width="2"/>
+  <text x="260" y="805" text-anchor="middle" class="box-title">4A. load_data()</text>
+  <text x="260" y="840" text-anchor="middle" class="box-text">Read:</text>
+  <text x="260" y="870" text-anchor="middle" class="small-text">players.csv</text>
+  <text x="260" y="896" text-anchor="middle" class="small-text">appearances.csv</text>
+  <text x="260" y="922" text-anchor="middle" class="small-text">competitions.csv</text>
+
+  <rect x="450" y="760" rx="22" ry="22" width="300" height="150" fill="url(#box)" stroke="#f6b13c" stroke-width="2"/>
+  <text x="600" y="805" text-anchor="middle" class="box-title">4B. Clean and validate</text>
+  <text x="600" y="840" text-anchor="middle" class="small-text">check files exist</text>
+  <text x="600" y="866" text-anchor="middle" class="small-text">parse dates</text>
+  <text x="600" y="892" text-anchor="middle" class="small-text">convert numeric fields</text>
+  <text x="600" y="918" text-anchor="middle" class="small-text">fill missing values</text>
+
+  <rect x="790" y="760" rx="22" ry="22" width="300" height="150" fill="url(#box)" stroke="#f6b13c" stroke-width="2"/>
+  <text x="940" y="805" text-anchor="middle" class="box-title">4C. Aggregate metrics</text>
+  <text x="940" y="840" text-anchor="middle" class="small-text">recent appearances only</text>
+  <text x="940" y="866" text-anchor="middle" class="small-text">sum minutes, goals, assists</text>
+  <text x="940" y="892" text-anchor="middle" class="small-text">compute per-90 features</text>
+  <text x="940" y="918" text-anchor="middle" class="small-text">merge league and market value</text>
+
+  <rect x="320" y="980" rx="22" ry="22" width="560" height="110" fill="url(#box)" stroke="#2dd6bd" stroke-width="3"/>
+  <text x="600" y="1025" text-anchor="middle" class="box-title">5. Return feature table to app.py</text>
+  <text x="600" y="1057" text-anchor="middle" class="box-text">One row per player with engineered metrics and metadata</text>
+
+  <rect x="315" y="1140" rx="22" ry="22" width="570" height="110" fill="url(#box)" stroke="#6fb8ff" stroke-width="2"/>
+  <text x="600" y="1185" text-anchor="middle" class="box-title">6. Apply sidebar filters</text>
+  <text x="600" y="1217" text-anchor="middle" class="box-text">League, position, sub-position, age, minutes, and cluster count k</text>
+
+  <rect x="315" y="1300" rx="22" ry="22" width="570" height="110" fill="url(#box)" stroke="#6fb8ff" stroke-width="2"/>
+  <text x="600" y="1345" text-anchor="middle" class="box-title">7. Clustering pipeline</text>
+  <text x="600" y="1377" text-anchor="middle" class="box-text">Scale features, run K-Means, assign labels, and project with PCA</text>
+
+  <rect x="315" y="1460" rx="22" ry="22" width="570" height="110" fill="url(#box)" stroke="#2dd6bd" stroke-width="3"/>
+  <text x="600" y="1505" text-anchor="middle" class="box-title">8. Render dashboard outputs</text>
+  <text x="600" y="1537" text-anchor="middle" class="box-text">Cluster overview, player explorer, comparison view, and diagnostics</text>
+
+  <path d="M600 214 L600 260" class="line"/>
+  <path d="M600 370 L600 420" class="line"/>
+  <path d="M600 530 L600 580" class="line"/>
+  <path d="M600 690 L260 760" class="line"/>
+  <path d="M600 690 L600 760" class="line"/>
+  <path d="M600 690 L940 760" class="line"/>
+  <path d="M260 910 L260 945 L600 945 L600 980" class="line"/>
+  <path d="M600 910 L600 980" class="line"/>
+  <path d="M940 910 L940 945 L600 945 L600 980" class="line"/>
+  <path d="M600 1090 L600 1140" class="line"/>
+  <path d="M600 1250 L600 1300" class="line"/>
+
+  <path d="M885 1195 L1080 1195 L1080 1515 L885 1515" class="loop"/>
+  <text x="1094" y="1348" class="small-text" fill="#f6b13c">User changes filters</text>
+</svg>
